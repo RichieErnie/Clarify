@@ -5,6 +5,7 @@ import { Layers } from "lucide-react";
 import { auth } from "@/auth";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { MainNav } from "@/components/nav/main-nav";
+import { ThemeToggle } from "@/components/nav/theme-toggle";
 
 export default async function AppLayout({
   children,
@@ -36,6 +37,7 @@ export default async function AppLayout({
             <span className="text-muted-foreground hidden text-sm sm:inline">
               {session.user.email}
             </span>
+            <ThemeToggle />
             <LogoutButton />
           </div>
         </div>
