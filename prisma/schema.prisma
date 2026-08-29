@@ -1,0 +1,87 @@
+// Clarify — Prisma schema
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Pooled connection (PgBouncer, port 6543) — used by the app at runtime.
+  url = env("DATABASE_URL")
+  // Direct connection (port 5432) — used only by `prisma migrate`.
+  directUrl = env("DIRECT_URL")
+}
+
+enum ProjectStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  DONE
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  clients Client[]
+
+  @@map("users")
+}
+
+model Client {
+  id           String   @id @default(cuid())
+  ownerId      String   @map("owner_id")
+  name         String
+  contactEmail String   @map("contact_email")
+  contactPhone String?  @map("contact_phone")
+  notes        String
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  owner    User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  projects Project[]
+
+  @@index([ownerId])
+  @@map("clients")
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  clientId    String        @map("client_id")
+  name        String
+  description String
+  status      ProjectStatus @default(NOT_STARTED)
+  isBilled    Boolean       @default(false) @map("is_billed")
+  billedTotal Decimal?      @map("billed_total") @db.Decimal(10, 2)
+  createdAt   DateTime      @default(now()) @map("created_at")
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  tasks  Task[]
+
+  @@index([clientId])
+  @@map("projects")
+}
+
+model Task {
+  id          String     @id @default(cuid())
+  projectId   String     @map("project_id")
+  title       String
+  description String?
+  status      TaskStatus @default(TODO)
+  assignee    String
+  dueDate     DateTime?  @map("due_date")
+  createdAt   DateTime   @default(now()) @map("created_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("tasks")
+}
