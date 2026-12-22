@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+// @ts-expect-error Next.js processes CSS side-effect imports.
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +16,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Clarify",
-  description: "Client & project management for small agencies and studios.",
+  metadataBase: new URL("https://clarify-rho-five.vercel.app/"),
+  title: {
+    default: "Clarify",
+    template: "%s | Clarify",
+  },
+  description:
+    "Client and project management for freelancers and small agencies. Track clients, projects, tasks and billing in one place.",
+  openGraph: {
+    title: "Clarify",
+    description:
+      "Client and project management for freelancers and small agencies.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

@@ -9,6 +9,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 
+export const metadata = { title: "Clients" };
+
 export default function SignupPage() {
   return (
     <Card>

@@ -3,6 +3,8 @@ import { ArrowLeft } from "lucide-react";
 
 import { ClientForm } from "@/components/clients/client-form";
 
+export const metadata = { title: "Clients" };
+
 export default function NewClientPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">

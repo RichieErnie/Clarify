@@ -24,6 +24,8 @@ import { StatCard } from "@/components/dashboard/stat-card";
 import { ProjectStatusChart } from "@/components/dashboard/project-status-chart";
 import { TaskList } from "@/components/dashboard/task-list";
 
+export const metadata = { title: "Clients" };
+
 export default async function DashboardPage() {
   const userId = await getCurrentUserId();
 
